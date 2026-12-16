@@ -67,7 +67,7 @@ After a human merges the PR, the issue should close and reach Done correctly.
 
 - **FR-001**: The change MUST append exactly one line, `<!-- cruise-pipeline-20261216-125603 -->`, at the end of `e2e/markers/cruise-full-pipeline.md`.
 - **FR-002**: If `e2e/markers/cruise-full-pipeline.md` does not exist, it MUST be created containing that line.
-- **FR-003**: The change MUST NOT modify any other file or any existing line of the marker file.
+- **FR-003**: The implementation MUST NOT modify any file other than the marker file (the engine-generated spec file under `specs/` is excluded), or any existing line of the marker file.
 - **FR-004**: The work MUST be delivered as a single PR in this repository, with no spawned child issues.
 - **FR-005**: With `fabrik:cruise` present, the item MUST auto-advance through all stages to Validate-complete without human approval.
 - **FR-006**: The engine MUST NOT merge the PR, and MUST NOT advance the item to Done, at Validate-complete.
@@ -77,7 +77,7 @@ After a human merges the PR, the issue should close and reach Done correctly.
 
 ### Measurable Outcomes
 
-- **SC-001**: The PR diff is exactly one added line in exactly one file.
+- **SC-001**: The implementation diff is exactly one added line in exactly one file (the engine-generated spec file under `specs/` is excluded).
 - **SC-002**: The item reaches Validate-complete with zero human approvals between stages.
 - **SC-003**: At Validate-complete the PR is open and unmerged.
 - **SC-004**: After the human merge, the issue is closed and in Done.
